@@ -1,12 +1,11 @@
 package com.example.impromission.tasks
 
 import android.os.Bundle
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.EditText
-import androidx.appcompat.app.AlertDialog
 import androidx.core.os.bundleOf
 import androidx.fragment.app.viewModels
 import androidx.navigation.Navigation
@@ -15,7 +14,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.impromission.R
 import com.example.impromission.databinding.FragmentTasksBinding
 import com.example.impromission.tasks.adapter.TaskAdapter
-import com.example.impromission.tasks.db.TaskEntity
 import com.example.impromission.tasks.viewModel.TasksViewModel
 
 class TasksFragment : Fragment() {
@@ -41,6 +39,9 @@ class TasksFragment : Fragment() {
                 bundleOf("taskId" to taskId)
             )
         }
+
+        binding.addTaskButton.isVisible = vm.isLoggedIn
+        binding.loginHint.isVisible = !vm.isLoggedIn
 
         binding.addTaskButton.setOnClickListener {
             Navigation.findNavController(it).navigate(

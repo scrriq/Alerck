@@ -26,11 +26,13 @@ import com.example.impromission.ui.theme.ImproGradient
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SignUpScreen(
-    onSignUpClick: () -> Unit,
+    error: String?,
+    loading: Boolean,
+    onSignUp: (login: String, email: String, password: String) -> Unit,
     onSignInClick: () -> Unit
 ) {
-    var name by remember { mutableStateOf("") }
     var login by remember { mutableStateOf("") }
+    var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
 
@@ -49,7 +51,7 @@ fun SignUpScreen(
         Spacer(modifier = Modifier.height(32.dp))
 
         Text(
-            text = "CREATE ACCOUNT",
+            text = "РЕГИСТРАЦИЯ",
             color = MaterialTheme.colorScheme.primary,
             style = MaterialTheme.typography.headlineMedium,
             textAlign = TextAlign.Center
@@ -67,31 +69,34 @@ fun SignUpScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         Text(
-            text = "Create an account to be able to add your own scenarios to the layout system",
+            text = "Создайте аккаунт, чтобы вести свои заметки",
             style = MaterialTheme.typography.bodyMedium,
             textAlign = TextAlign.Center
         )
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // Name Field
-        OutlinedTextField(
-            value = name,
-            onValueChange = { name = it },
-            label = { Text("Name") },
-            modifier = Modifier.fillMaxWidth(),
-            singleLine = true
-        )
-
-        Spacer(modifier = Modifier.height(16.dp))
-
         // Login Field
         OutlinedTextField(
             value = login,
             onValueChange = { login = it },
-            label = { Text("Login") },
+            label = { Text("Логин") },
             modifier = Modifier.fillMaxWidth(),
-            singleLine = true
+            singleLine = true,
+            enabled = !loading
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        // Email Field
+        OutlinedTextField(
+            value = email,
+            onValueChange = { email = it },
+            label = { Text("Почта") },
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true,
+            enabled = !loading,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email)
         )
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -100,32 +105,44 @@ fun SignUpScreen(
         OutlinedTextField(
             value = password,
             onValueChange = { password = it },
-            label = { Text("Password") },
+            label = { Text("Пароль") },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
+            enabled = !loading,
             visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
             trailingIcon = {
                 IconButton(onClick = { passwordVisible = !passwordVisible }) {
                     Icon(
                         imageVector = if (passwordVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff,
-                        contentDescription = "Toggle password visibility"
+                        contentDescription = "Показать или скрыть пароль"
                     )
                 }
             }
         )
 
+        if (error != null) {
+            Spacer(modifier = Modifier.height(12.dp))
+            Text(
+                text = error,
+                color = MaterialTheme.colorScheme.error,
+                style = MaterialTheme.typography.bodyMedium,
+                textAlign = TextAlign.Center
+            )
+        }
+
         Spacer(modifier = Modifier.height(32.dp))
 
         // Sign Up Button
         Button(
-            onClick = onSignUpClick,
+            onClick = { onSignUp(login, email, password) },
+            enabled = !loading,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(50.dp),
             shape = RoundedCornerShape(14.dp)
         ) {
-            Text("Sign Up")
+            Text(if (loading) "Создание..." else "Зарегистрироваться")
         }
 
         Spacer(modifier = Modifier.weight(1f))
@@ -135,12 +152,12 @@ fun SignUpScreen(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.Center
         ) {
-            Text("Already registered? ")
+            Text("Уже есть аккаунт? ")
             Text(
-                text = "Sign In",
+                text = "Войти",
                 color = MaterialTheme.colorScheme.primary,
                 textDecoration = TextDecoration.Underline,
-                modifier = Modifier.clickable { onSignInClick() }
+                modifier = Modifier.clickable(enabled = !loading) { onSignInClick() }
             )
         }
 
@@ -155,8 +172,10 @@ fun SignUpScreen(
 fun SignUpScreenFilledPreview() {
     AppTheme {
         SignUpScreen(
+            error = null,
+            loading = false,
+            onSignUp = { _, _, _ -> },
             onSignInClick = {},
-            onSignUpClick = {},
         )
     }
 }

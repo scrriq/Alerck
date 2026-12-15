@@ -26,7 +26,9 @@ import com.example.impromission.ui.theme.ImproGradient
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SignInScreen(
-    onSignInClick: () -> Unit,
+    error: String?,
+    loading: Boolean,
+    onSignIn: (login: String, password: String) -> Unit,
     onSignUpClick: () -> Unit
 ) {
     var login by remember { mutableStateOf("") }
@@ -48,7 +50,7 @@ fun SignInScreen(
         Spacer(modifier = Modifier.height(32.dp))
 
         Text(
-            text = "SIGN IN",
+            text = "ВХОД",
             color = MaterialTheme.colorScheme.primary,
             style = MaterialTheme.typography.headlineMedium,
             textAlign = TextAlign.Center
@@ -66,7 +68,7 @@ fun SignInScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         Text(
-            text = "Create an account to be able to add your own scenarios to the layout system",
+            text = "Войдите, чтобы открыть свои заметки",
             style = MaterialTheme.typography.bodyMedium,
             textAlign = TextAlign.Center
         )
@@ -77,9 +79,10 @@ fun SignInScreen(
         OutlinedTextField(
             value = login,
             onValueChange = { login = it },
-            label = { Text("Login") },
+            label = { Text("Логин") },
             modifier = Modifier.fillMaxWidth(),
-            singleLine = true
+            singleLine = true,
+            enabled = !loading
         )
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -88,32 +91,44 @@ fun SignInScreen(
         OutlinedTextField(
             value = password,
             onValueChange = { password = it },
-            label = { Text("Password") },
+            label = { Text("Пароль") },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
+            enabled = !loading,
             visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
             trailingIcon = {
                 IconButton(onClick = { passwordVisible = !passwordVisible }) {
                     Icon(
                         imageVector = if (passwordVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff,
-                        contentDescription = "Toggle password visibility"
+                        contentDescription = "Показать или скрыть пароль"
                     )
                 }
             }
         )
 
+        if (error != null) {
+            Spacer(modifier = Modifier.height(12.dp))
+            Text(
+                text = error,
+                color = MaterialTheme.colorScheme.error,
+                style = MaterialTheme.typography.bodyMedium,
+                textAlign = TextAlign.Center
+            )
+        }
+
         Spacer(modifier = Modifier.height(32.dp))
 
         // Sign In Button
         Button(
-            onClick = onSignInClick,
+            onClick = { onSignIn(login, password) },
+            enabled = !loading,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(50.dp),
             shape = RoundedCornerShape(14.dp)
         ) {
-            Text("Sign In")
+            Text(if (loading) "Вход..." else "Войти")
         }
 
         Spacer(modifier = Modifier.weight(1f))
@@ -123,12 +138,12 @@ fun SignInScreen(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.Center
         ) {
-            Text("Don’t have an account? ")
+            Text("Нет аккаунта? ")
             Text(
-                text = "Sign Up",
+                text = "Регистрация",
                 color = MaterialTheme.colorScheme.primary,
                 textDecoration = TextDecoration.Underline,
-                modifier = Modifier.clickable { onSignUpClick() }
+                modifier = Modifier.clickable(enabled = !loading) { onSignUpClick() }
             )
         }
 
@@ -142,11 +157,10 @@ fun SignInScreen(
 fun SignInScreenFilledPreview() {
     AppTheme {
         SignInScreen(
-            onSignInClick = {},
-            onSignUpClick = {},
-            // Добавляем начальные значения для предпросмотра
-//            login = "user@example.com",
-//            password = "password123"
+            error = null,
+            loading = false,
+            onSignIn = { _, _ -> },
+            onSignUpClick = {}
         )
     }
 }
