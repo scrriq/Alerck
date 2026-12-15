@@ -91,7 +91,7 @@ class MainActivity : AppCompatActivity() {
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECEIVE_SMS) != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.RECEIVE_SMS), 1)
         }else{
-            Toast.makeText(this, "Предосталвен доступ к SMS ", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Предоставлен доступ к SMS", Toast.LENGTH_SHORT).show()
         }
     }
 

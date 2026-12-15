@@ -48,7 +48,7 @@
                     android:id="@+id/notificationName"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Notification Name"
+                    android:text="Название уведомления"
                     android:textColor="@color/accent_teal"
                     android:textSize="17sp"
                     android:textStyle="bold" />
@@ -59,7 +59,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:lineSpacingExtra="2dp"
-                    android:text="Notification Info"
+                    android:text="Текст уведомления"
                     android:textColor="@color/text_secondary"
                     android:textSize="14sp" />
 
