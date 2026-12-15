@@ -1,5 +1,6 @@
 package com.example.impromission.account
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -11,6 +12,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -19,6 +21,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.impromission.ui.theme.AppTheme
+import com.example.impromission.ui.theme.ImproGradient
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -31,18 +34,34 @@ fun SignUpScreen(
     var password by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(32.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+    Surface(
+        modifier = Modifier.fillMaxSize(),
+        color = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onBackground
     ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(ImproGradient)
+                .padding(32.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
         Spacer(modifier = Modifier.height(32.dp))
 
         Text(
             text = "CREATE ACCOUNT",
+            color = MaterialTheme.colorScheme.primary,
             style = MaterialTheme.typography.headlineMedium,
             textAlign = TextAlign.Center
+        )
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Box(
+            modifier = Modifier
+                .width(44.dp)
+                .height(3.dp)
+                .background(MaterialTheme.colorScheme.primary, RoundedCornerShape(2.dp))
         )
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -104,7 +123,7 @@ fun SignUpScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(50.dp),
-            shape = RoundedCornerShape(8.dp)
+            shape = RoundedCornerShape(14.dp)
         ) {
             Text("Sign Up")
         }
@@ -126,6 +145,7 @@ fun SignUpScreen(
         }
 
         Spacer(modifier = Modifier.height(32.dp))
+        }
     }
 }
 

@@ -1,10 +1,25 @@
 package com.example.impromission.ui.theme
+
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 
-val Purple80 = Color(0xFFD0BCFF)
-val PurpleGrey80 = Color(0xFFCCC2DC)
-val Pink80 = Color(0xFFEFB8C8)
+// Palette: black with green tints and emerald accents
+val GreenAccent = Color(0xFF34D399)
+val OnGreen = Color(0xFF04140D)
+val TealAccent = Color(0xFF3FC7A6)
+val GreenDeep = Color(0xFF1F8A5F)
+val ContainerDark = Color(0xFF103326)
+val CardBg = Color(0xFF0C1410)
+val CardStroke = Color(0xFF1C3328)
+val TextPrimary = Color(0xFFEDF5F0)
+val TextSecondary = Color(0xFF8CA69B)
+val BgBase = Color(0xFF030605)
 
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
-val Pink40 = Color(0xFF7D5260)
+// Diagonal black-to-green gradient used as screen background
+val ImproGradient = Brush.linearGradient(
+    colors = listOf(
+        Color(0xFF0A1D14),
+        Color(0xFF050C08),
+        Color(0xFF020403)
+    )
+)
