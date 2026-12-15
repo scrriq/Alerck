@@ -6,18 +6,21 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
 import com.example.impromission.AppDatabase
+import com.example.impromission.account.SessionManager
 import com.example.impromission.tasks.db.TaskEntity
 import com.example.impromission.tasks.db.TasksRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 class TasksViewModel(app: Application) : AndroidViewModel(app) {
+    private val userId: Long? = SessionManager(app).currentUserId()
     private val repo: TasksRepository
     val allTasks: LiveData<List<TaskEntity>>
+    val isLoggedIn: Boolean get() = userId != null
 
     init {
         val dao = AppDatabase.getDb(app).taskDao()
-        repo = TasksRepository(dao)
+        repo = TasksRepository(dao, userId ?: -1L)
         allTasks = repo.allTasks
     }
 
@@ -25,6 +28,10 @@ class TasksViewModel(app: Application) : AndroidViewModel(app) {
 
     fun addTask(task: TaskEntity): LiveData<Long> {
         val result = MutableLiveData<Long>()
+        if (userId == null) {
+            result.value = -1L
+            return result
+        }
         viewModelScope.launch(Dispatchers.IO) {
             val newId = repo.add(task)
             result.postValue(newId)
@@ -33,10 +40,10 @@ class TasksViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun updateTask(task: TaskEntity) = viewModelScope.launch {
-        repo.update(task)
+        if (userId != null) repo.update(task)
     }
 
     fun deleteTask(task: TaskEntity) = viewModelScope.launch {
-        repo.delete(task)
+        if (userId != null) repo.delete(task)
     }
 }
