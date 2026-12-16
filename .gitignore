@@ -7,6 +7,9 @@ local.properties
 # Log/OS Files
 *.log
 
+# Local notes (do not publish)
+Space.md
+
 # Android Studio generated files and folders
 captures/
 .externalNativeBuild/
