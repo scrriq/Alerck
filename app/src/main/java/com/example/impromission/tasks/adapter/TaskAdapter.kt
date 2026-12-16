@@ -4,11 +4,11 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.RecyclerView
 import com.example.impromission.R
 import com.example.impromission.tasks.db.TaskEntity
-import javax.security.auth.callback.Callback
 
 class TaskAdapter (
     private var tasks: List<TaskEntity>,
@@ -30,8 +30,17 @@ class TaskAdapter (
 
     override fun onBindViewHolder(holder: TaskViewHolder, position: Int) {
         val task = tasks[position]
-        holder.title.text = task.title.trimEllipsis(15)
-        holder.description.text = task.description.trimEllipsis(35)
+        val title = task.title.trim()
+        val rest = task.description.trim()
+        // Первая строка — всегда заголовок
+        holder.title.isVisible = true
+        holder.title.text = title
+        if (rest.isEmpty()) {
+            holder.description.isVisible = false
+        } else {
+            holder.description.isVisible = true
+            holder.description.text = rest
+        }
     }
 
     override fun getItemCount() = tasks.size
@@ -40,10 +49,6 @@ class TaskAdapter (
         tasks = newList
         notifyDataSetChanged()
     }
-    private fun String.trimEllipsis(maxLength: Int): String {
-        return if(length > maxLength) substring(0, maxLength).trimEnd() + "..." else this
-    }
-
     fun attachSwipeToDelete(recyclerView: RecyclerView, onDelete : (TaskEntity) -> Unit){
         val callback = object: ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.LEFT or ItemTouchHelper.RIGHT){
             override fun onMove(

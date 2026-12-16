@@ -29,7 +29,7 @@ class TaskDetailFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        binding.backButton.setOnClickListener {
+        binding.backRow.setOnClickListener {
             findNavController().navigateUp()
         }
 
@@ -42,8 +42,7 @@ class TaskDetailFragment : Fragment() {
                 if (!loaded && task != null) {
                     loaded = true
                     autoFill = true
-                    binding.editTitle.setText(task.title)
-                    binding.editDescription.setText(task.description)
+                    binding.editDescription.setText(joinNote(task.title, task.description))
                     autoFill = false
                 }
             }
@@ -54,17 +53,29 @@ class TaskDetailFragment : Fragment() {
         val watcher = object : TextWatcher {
             override fun afterTextChanged(s: Editable?) {
                 if (!autoFill) {
-                    vm.saveContent(
-                        binding.editTitle.text.toString(),
-                        binding.editDescription.text.toString()
-                    )
+                    val (title, description) = splitNote(binding.editDescription.text.toString())
+                    vm.saveContent(title, description)
                 }
             }
             override fun beforeTextChanged(s: CharSequence?, st: Int, c: Int, a: Int) {}
             override fun onTextChanged(s: CharSequence?, st: Int, b: Int, c: Int) {}
         }
-        binding.editTitle.addTextChangedListener(watcher)
         binding.editDescription.addTextChangedListener(watcher)
+    }
+
+    // Первая строка текста становится названием, остальное — описанием
+    private fun splitNote(text: String): Pair<String, String> {
+        val clean = text.trimStart('\n')
+        val title = clean.substringBefore('\n').trim()
+        val description = clean.substringAfter('\n', "")
+        return title to description
+    }
+
+    // Собирает название и описание обратно в один текст для поля ввода
+    private fun joinNote(title: String, description: String): String {
+        return listOf(title, description)
+            .filter { it.isNotEmpty() }
+            .joinToString("\n")
     }
 
     companion object {
