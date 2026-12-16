@@ -18,8 +18,11 @@ interface TaskDao{
     @Insert
     suspend fun insert(task: TaskEntity): Long
 
-    @Update
-    suspend fun update(task: TaskEntity)
+    @Query("UPDATE tasks SET title = :title, description = :description WHERE id = :id AND userId = :userId")
+    suspend fun updateContent(id: Long, userId: Long, title: String, description: String)
+
+    @Query("DELETE FROM tasks WHERE id = :id AND userId = :userId")
+    suspend fun deleteById(id: Long, userId: Long)
 
     @Delete
     suspend fun delete(task: TaskEntity)

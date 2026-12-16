@@ -13,7 +13,10 @@ class TasksRepository(
 
     suspend fun add(task: TaskEntity): Long = dao.insert(task.copy(userId = userId))
 
-    suspend fun update(task: TaskEntity) = dao.update(task)
+    suspend fun updateContent(id: Long, title: String, description: String) =
+        dao.updateContent(id, userId, title, description)
+
+    suspend fun deleteById(id: Long) = dao.deleteById(id, userId)
 
     suspend fun delete(task: TaskEntity) = dao.delete(task)
 }
